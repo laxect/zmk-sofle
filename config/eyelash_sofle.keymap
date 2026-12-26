@@ -54,6 +54,12 @@
             bindings = <&mo>, <&kp>;
             display-name = "Layer-Tap";
         };
+
+        studio_adv: studio_adv {
+            compatible = "eyelash,behavior-studio-adv";
+            #binding-cells = <0>;
+            display-name = "Studio BLE 60s";
+        };
     };
 
     combos {
