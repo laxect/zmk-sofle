@@ -7,6 +7,15 @@
 /modules/
 /zephyr/
 /zmk/
+/zmk-behavior-runtime-sensor-rotate/
+/zmk-module-ble-management/
+/zmk-module-battery-history/
+/zmk-module-settings-rpc/
+/zmk-module-runtime-input-processor/
+/zmk-feature-custom-settings/
+/zmk-feature-runtime-macro/
+/zmk-feature-runtime-combo/
+/zmk-feature-runtime-tapdance/
 /result
 /result-*
 

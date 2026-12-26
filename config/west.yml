@@ -1,31 +1,56 @@
 manifest:
+  version: 1.2
+  defaults:
+    remote: cormoran
+    revision: main
   remotes:
+    - name: cormoran
+      url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-      # Additional modules containing boards/shields/custom code can be listed here as well
-      # See https://docs.zephyrproject.org/3.2.0/develop/west/manifest.html#projects
   projects:
     - name: zmk
-      remote: zmkfirmware
-      revision: v0.3.0
+      remote: cormoran
+      revision: main+dya
       import: app/west.yml
+      clone-depth: 1
     # Only source necessary Zephyr modules. Remove this entire section to restore
     # the default (needed for less common hardware).
     - name: zephyr
-      remote: zmkfirmware
-      revision: v3.5.0+zmk-fixes
+      remote: cormoran
+      revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
       clone-depth: 1
       import:
         name-allowlist:
           - cmsis
+          - cmsis_6
           - hal_nordic
           - lvgl
+          - mbedtls
+          - nanopb
+          - picolibc
           - tinycrypt
+          - zcbor
+
+    # ---- ZMK 4.1 DYA feature modules ----
+    - name: zmk-behavior-runtime-sensor-rotate
+    - name: zmk-module-ble-management
+    - name: zmk-module-battery-history
+    - name: zmk-module-settings-rpc
+    - name: zmk-module-runtime-input-processor
+
+    # ---- DYA Studio: runtime combos / macros / tap dance ----
+    # These modules import zmk-feature-custom-settings themselves.
+    - name: zmk-feature-custom-settings
+    - name: zmk-feature-runtime-macro
+      import: true
+    - name: zmk-feature-runtime-combo
+      import: true
+    - name: zmk-feature-runtime-tapdance
+      import: true
+
     - name: eyelash_sofle
       url: https://github.com/a741725193/zmk-sofle
-      revision: 72443a2d6f7fd5dd33775c46e7034e712ae19d7f
-      # - name: mario-peripheral-animation
-      #   remote: gpeye
-      #   revision: main
+      revision: 73424011f15272c0a5cb19fd9d48a4348ee996f4
   self:
     path: config
